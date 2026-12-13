@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -67,6 +68,7 @@ footer a{color:var(--acc)}
 <header><h1>Snow Ops Cameras</h1>
 <p class="sub">Idaho 511 traffic cameras near our snow service areas. Tap an area for a live view.</p></header>
 <div class="bar"><button class="primary" id="reload">&#8635; Reload all</button><span class="stamp" id="stamp"></span></div>
+<div id="netwarn" style="display:none;max-width:1100px;margin:0 auto 12px;padding:0 14px"><div class="box" style="border-color:#ffd27a"><b style="color:#ffd27a">This device couldn't load any Idaho 511 camera images.</b><p class="sub" style="margin:6px 0 10px">Idaho 511 may be blocking the network this phone is on, for example iCloud Private Relay, a VPN, or a content blocker. Try turning those off for this page, or test one camera directly:</p><a class="btn" href="https://511.idaho.gov/map/Cctv/748" target="_blank" rel="noopener noreferrer">Open a test camera image</a></div></div>
 <section id="wx"><div class="wxbox"><p class="wxread" id="wxread">Loading road weather&hellip;</p><p class="wxage" id="wxage"></p><div class="wxlist" id="wxlist"></div></div></section>
 <main id="main"></main>
 <main><div class="box"><h2>Road conditions, closures &amp; weather (Idaho 511)</h2>
@@ -88,21 +90,30 @@ var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function tm(d){return d.toLocaleTimeString([], {hour:"numeric",minute:"2-digit",second:"2-digit"})}
 function tile(c,live){
-  return '<button class="tile" data-id="'+c[0]+'" data-name="'+esc(c[1])+'" aria-label="'+esc(c[1])+'"><img alt="'+esc(c[1])+'" decoding="async"><div class="off">Camera offline / unavailable</div><div class="cap">'+esc(c[1])+'<i>loading&hellip;</i></div></button>';
+  return '<button class="tile" data-id="'+c[0]+'" data-name="'+esc(c[1])+'" aria-label="'+esc(c[1])+'"><img alt="'+esc(c[1])+'" decoding="async" referrerpolicy="no-referrer"><div class="off">Camera offline / unavailable</div><div class="cap">'+esc(c[1])+'<i>loading&hellip;</i></div></button>';
 }
-function load(t){
+var Q=[],ACTIVE=0,MAXC=4,RUN={ok:0,bad:0,total:0};
+function bucket(){return Math.floor(Date.now()/15000)}
+function load(t){Q.push(t);pump()}
+function pump(){while(ACTIVE<MAXC&&Q.length){ACTIVE++;fetchTile(Q.shift(),0)}}
+function done(){ACTIVE--;setTimeout(pump,120);check()}
+function fetchTile(t,attempt){
   var img=t.querySelector("img"),i=t.querySelector(".cap i"),id=t.getAttribute("data-id");
-  var tmp=new Image();
-  tmp.onload=function(){
-    // Idaho 511 serves a grey "No live camera feed" placeholder (540x330 PNG) for dead cameras
-    if(tmp.naturalWidth===540&&tmp.naturalHeight===330){bad(t,i);return}
-    t.classList.remove("bad");img.src=tmp.src;i.textContent="loaded "+tm(new Date());
+  var tmp=new Image();tmp.referrerPolicy="no-referrer";
+  var url=BASE+id+"?t="+bucket()+(attempt?"&r="+attempt:"");
+  var to=setTimeout(function(){tmp.onload=tmp.onerror=null;fail()},20000);
+  function fail(){clearTimeout(to);if(attempt<1){setTimeout(function(){fetchTile(t,attempt+1)},2500);return}bad(t,i,url);RUN.bad++;done()}
+  tmp.onload=function(){clearTimeout(to);
+    // Idaho 511 serves a grey "No live camera feed" placeholder (540x330) for dead cameras
+    if(tmp.naturalWidth===540&&tmp.naturalHeight===330){bad(t,i,url,1);RUN.bad++;done();return}
+    t.classList.remove("bad");img.src=tmp.src;t.removeAttribute("data-url");i.textContent="loaded "+tm(new Date());RUN.ok++;done();
   };
-  tmp.onerror=function(){bad(t,i)};
-  tmp.src=BASE+id+"?t="+Date.now();
+  tmp.onerror=fail;
+  tmp.src=url;
 }
-function bad(t,i){t.classList.add("bad");i.textContent="no image "+tm(new Date())}
-function loadAll(root){var ts=root.querySelectorAll(".tile");for(var k=0;k<ts.length;k++)load(ts[k])}
+function bad(t,i,url,ph){t.classList.add("bad");t.setAttribute("data-url",url);t.querySelector(".off").textContent=ph?"No live feed from this camera":"Couldn't load image";i.textContent=(ph?"offline ":"no image ")+tm(new Date())}
+function check(){var n=document.getElementById("netwarn");if(!n)return;if(RUN.total&&RUN.ok===0&&RUN.bad>=Math.min(6,RUN.total)){n.style.display="block"}else if(RUN.ok){n.style.display="none"}}
+function loadAll(root){var ts=root.querySelectorAll(".tile");RUN={ok:0,bad:0,total:ts.length};for(var k=0;k<ts.length;k++)load(ts[k])}
 var main=$("main");
 main.innerHTML=AREAS.map(function(a){
   return '<section class="area" id="a-'+a.id+'"><button class="areahead" data-area="'+a.id+'"><span><b>'+esc(a.name)+'</b><small>'+esc(a.where)+'</small><span class="zwx" id="zwx-'+a.id+'"></span></span><span class="go">Live view &rsaquo;</span></button><div class="grid">'+a.cams.map(function(c){return tile(c)}).join("")+'</div></section>';
@@ -153,10 +164,10 @@ function openLive(id,push){
   tick();timer=setInterval(function(){if(!document.hidden)tick()},REFRESH*1000);
 }
 function tick(){if(!cur)return;loadAll(lv);$("lstamp").textContent="Refreshed "+tm(new Date())+" · auto every "+REFRESH+"s"}
-function closeLive(){clearInterval(timer);timer=null;cur=null;lv.classList.remove("open");lv.innerHTML="";document.body.style.overflow=""}
+function closeLive(){clearInterval(timer);Q=Q.filter(function(t){return main.contains(t)});timer=null;cur=null;lv.classList.remove("open");lv.innerHTML="";document.body.style.overflow=""}
 window.addEventListener("hashchange",function(){var h=location.hash.slice(1);if(h&&cur&&cur.id===h)return;if(h)openLive(h,false);else closeLive()});
 // zoom
-function zoom(t){var i=t.querySelector("img");if(t.classList.contains("bad")||!i.src)return;$("zimg").src=i.src;$("zcap").textContent=t.getAttribute("data-name");$("zoom").classList.add("open")}
+function zoom(t){var i=t.querySelector("img");if(t.classList.contains("bad")){var u=t.getAttribute("data-url");if(u)window.open(u,"_blank","noopener");return}if(!i.src)return;$("zimg").src=i.src;$("zcap").textContent=t.getAttribute("data-name");$("zoom").classList.add("open")}
 $("zclose").onclick=$("zoom").onclick=function(){$("zoom").classList.remove("open")};
 document.addEventListener("click",function(e){
   var h=e.target.closest(".areahead");if(h){openLive(h.getAttribute("data-area"));return}

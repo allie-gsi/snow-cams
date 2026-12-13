@@ -18,7 +18,13 @@ def fetch():
          "search": {"value": "D3"}}
     url = "https://511.idaho.gov/List/GetData/WeatherStations?" + urllib.parse.urlencode(
         {"query": json.dumps(q, separators=(",", ":")), "lang": "en"})
-    req = urllib.request.Request(url, headers={"User-Agent": "snow-cams-weather/1.0"})
+    req = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        "Accept": "application/json, text/javascript, */*; q=0.01",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Referer": "https://511.idaho.gov/list/weatherstations",
+        "X-Requested-With": "XMLHttpRequest",
+    })
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)["data"]
 
