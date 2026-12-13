@@ -44,10 +44,22 @@ main{padding:0 14px 24px;display:grid;gap:14px;max-width:1100px;margin:0 auto}
 .box h2{font-size:17px;margin:0 0 8px}
 footer{color:var(--mute);font-size:13px;padding:6px 14px 28px;max-width:1100px;margin:0 auto}
 footer a{color:var(--acc)}
+#wx{max-width:1100px;margin:0 auto 14px;padding:0 14px}
+.wxbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.wxread{font:700 18px system-ui;margin:0 0 4px}
+.wxread.warn{color:#ffd27a}
+.wxage{color:var(--mute);font-size:13px;margin:0 0 10px}.wxage.stale{color:var(--bad);font-weight:700}
+.wxlist{display:grid;gap:6px;grid-template-columns:1fr}
+@media(min-width:700px){.wxlist{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+.st{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:6px;font-size:14px}
+.st b{display:block;font-size:15px}.st span{color:var(--mute)}.st .v{text-align:right;white-space:nowrap}
+.st .ice{color:#ffd27a;font-weight:700}
+.zwx{display:block;color:var(--ink);font:600 13px system-ui;margin-top:4px}
 </style></head><body>
 <header><h1>Snow Ops Cameras</h1>
 <p class="sub">Idaho 511 traffic cameras near our snow service areas. Tap an area for a live view.</p></header>
 <div class="bar"><button class="primary" id="reload">&#8635; Reload all</button><span class="stamp" id="stamp"></span></div>
+<section id="wx"><div class="wxbox"><p class="wxread" id="wxread">Loading road weather&hellip;</p><p class="wxage" id="wxage"></p><div class="wxlist" id="wxlist"></div></div></section>
 <main id="main"></main>
 <main><div class="box"><h2>Road conditions, closures &amp; weather (Idaho 511)</h2>
 <div class="links">
@@ -85,9 +97,40 @@ function bad(t,i){t.classList.add("bad");i.textContent="no image "+tm(new Date()
 function loadAll(root){var ts=root.querySelectorAll(".tile");for(var k=0;k<ts.length;k++)load(ts[k])}
 var main=$("main");
 main.innerHTML=AREAS.map(function(a){
-  return '<section class="area" id="a-'+a.id+'"><button class="areahead" data-area="'+a.id+'"><span><b>'+esc(a.name)+'</b><small>'+esc(a.where)+'</small></span><span class="go">Live view &rsaquo;</span></button><div class="grid">'+a.cams.map(function(c){return tile(c)}).join("")+'</div></section>';
+  return '<section class="area" id="a-'+a.id+'"><button class="areahead" data-area="'+a.id+'"><span><b>'+esc(a.name)+'</b><small>'+esc(a.where)+'</small><span class="zwx" id="zwx-'+a.id+'"></span></span><span class="go">Live view &rsaquo;</span></button><div class="grid">'+a.cams.map(function(c){return tile(c)}).join("")+'</div></section>';
 }).join("");
-function reload(){loadAll(main);$("stamp").textContent="Overview loaded "+tm(new Date())}
+
+// ---- road weather (weather.json, refreshed every ~15 min by a GitHub Action) ----
+var ZST={downtown:"696",eastboise:"696",westboise:"740",meridian:"743",eagle:"743",nampa:"577"};
+var STALE=45*60000,OKSURF=/dry|wet|moist|slush|snow|ice|icy|frost|chem/i;
+function f(v){return v==null?"–":Math.round(v)+"°F"}
+function hasP(s){return s.precip&&!/^no\b|none/i.test(s.precip)}
+function icy(s){return (s.pave!=null&&s.pave<=32&&hasP(s))||/ice|icy|frost|snow|slush/i.test(s.surface||"")}
+function age(t){var m=Math.round((Date.now()-new Date(t))/60000);return m<1?"just now":m<60?m+" min ago":Math.floor(m/60)+" h "+(m%60)+" min ago"}
+function wx(){
+  fetch("weather.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+    var S=(d.stations||[]).filter(function(s){return s.air!=null||s.pave!=null});
+    var n=S.length,p=S.filter(hasP),ic=S.filter(icy);
+    var pv=S.map(function(s){return s.pave}).filter(function(v){return v!=null});
+    var types={};p.forEach(function(s){types[s.precip]=(types[s.precip]||0)+1});
+    var top=Object.keys(types).sort(function(a,b){return types[b]-types[a]})[0];
+    var parts=[];
+    parts.push(p.length?(top+" at "+p.length+" of "+n+" stations"):"No precipitation at "+n+" stations");
+    if(pv.length)parts.push("pavement "+Math.round(Math.min.apply(0,pv))+"–"+Math.round(Math.max.apply(0,pv))+"°F");
+    var risk=ic.length===0?"icing unlikely":ic.length*2>=n?"icing likely":"icing risk at "+ic.length+" of "+n;
+    parts.push(risk);
+    var el=$("wxread");el.textContent=parts.join(", ");el.className="wxread"+(ic.length?" warn":"");
+    var old=Date.now()-new Date(d.fetched)>STALE;
+    var ag=$("wxage");ag.className="wxage"+(old?" stale":"");
+    ag.textContent=(old?"STALE: ":"")+"ITD road weather stations, fetched "+age(d.fetched)+" ("+tm(new Date(d.fetched))+"). Updates about every 15 min.";
+    $("wxlist").innerHTML=S.map(function(s){
+      var so=s.time&&Date.now()-new Date(s.time)>STALE;
+      return '<div class="st"><div><b>'+esc(s.name)+'</b><span>'+(s.time?(so?"STALE reading ":"read ")+new Date(s.time).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}):"")+'</span></div><div class="v">Air '+f(s.air)+' · Pave '+f(s.pave)+'<br><span'+(icy(s)?' class="ice"':'')+'>'+esc(s.precip||"–")+(s.surface&&OKSURF.test(s.surface)?", "+esc(s.surface):"")+(icy(s)?" · ice risk":"")+'</span></div></div>';
+    }).join("");
+    AREAS.forEach(function(a){var s=S.filter(function(x){return x.id===ZST[a.id]})[0],z=$("zwx-"+a.id);if(z)z.textContent=s?(s.name.replace(/ \(.*\)/,"")+" station: air "+f(s.air)+", pave "+f(s.pave)+", "+(s.precip||"–")+(icy(s)?" · ice risk":"")):""});
+  }).catch(function(){$("wxread").textContent="Road weather unavailable";$("wxage").textContent="Check the Idaho 511 weather stations link below.";});
+}
+function reload(){wx();loadAll(main);$("stamp").textContent="Overview loaded "+tm(new Date())}
 $("reload").onclick=reload;
 // live view
 var timer=null,cur=null,lv=$("liveview");
