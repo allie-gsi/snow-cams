@@ -64,12 +64,26 @@ footer a{color:var(--acc)}
 .st b{display:block;font-size:15px}.st span{color:var(--mute)}.st .v{text-align:right;white-space:nowrap}
 .st .ice{color:#ffd27a;font-weight:700}
 .zwx{display:block;color:var(--ink);font:600 13px system-ui;margin-top:4px}
+.top{font:700 18px system-ui;margin:0 0 8px}.top.warn{color:#ffd27a}
+.alert{border:2px solid #ffd27a;border-radius:12px;padding:8px 10px;margin:0 0 8px;font-size:14px}.alert.sev{border-color:var(--bad)}
+.alert b{display:block;font-size:16px;color:#ffd27a}.alert.sev b{color:var(--bad)}.alert span{color:var(--mute)}
+.hd{font:700 13px system-ui;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin:12px 0 4px}
+.chips{display:flex;gap:4px;overflow-x:auto;padding:4px 0 2px;-webkit-overflow-scrolling:touch}
+.chip{flex:0 0 auto;border:1px solid var(--line);border-radius:8px;padding:3px 6px;font-size:12px;text-align:center;line-height:1.25}
+.chip b{display:block;font-size:13px}
 </style></head><body>
 <header><h1>Snow Ops Cameras</h1>
 <p class="sub">Idaho 511 traffic cameras near our snow service areas. Tap an area for a live view.</p></header>
 <div class="bar"><button class="primary" id="reload">&#8635; Reload all</button><span class="stamp" id="stamp"></span></div>
 <div id="netwarn" style="display:none;max-width:1100px;margin:0 auto 12px;padding:0 14px"><div class="box" style="border-color:#ffd27a"><b style="color:#ffd27a">This device couldn't load any Idaho 511 camera images.</b><p class="sub" style="margin:6px 0 10px">Idaho 511 may be blocking the network this phone is on, for example iCloud Private Relay, a VPN, or a content blocker. Try turning those off for this page, or test one camera directly:</p><a class="btn" href="https://511.idaho.gov/map/Cctv/748" target="_blank" rel="noopener noreferrer">Open a test camera image</a></div></div>
-<section id="wx"><div class="wxbox"><p class="wxread" id="wxread">Loading road weather&hellip;</p><p class="wxage" id="wxage"></p><div class="wxlist" id="wxlist"></div></div></section>
+<section id="wx"><div class="wxbox">
+<p class="top" id="top">Loading weather&hellip;</p>
+<div id="alerts"></div>
+<div class="hd">Now (NWS airport stations)</div><div class="wxlist" id="nwsnow"></div>
+<div class="hd">Next 12 hours (NWS forecast)</div><div id="nwsfc"></div>
+<div class="hd">Pavement (ITD road sensors)</div>
+<p class="wxread" id="wxread" style="font-size:15px">Loading road weather&hellip;</p><p class="wxage" id="wxage"></p><div class="wxlist" id="wxlist"></div>
+</div></section>
 <main id="main"></main>
 <main><div class="box"><h2>Road conditions, closures &amp; weather (Idaho 511)</h2>
 <div class="links">
@@ -84,7 +98,7 @@ footer a{color:var(--acc)}
 <script>
 (function(){
 var BASE="https://511.idaho.gov/map/Cctv/",REFRESH=45;
-var AREAS=[{"id":"downtown","name":"Downtown & Central Boise","where":"Downtown core, Capitol Blvd, Main St, Broadway/University","cams":[[748,"Capitol & Main"],[694,"Capitol & University"],[738,"15th & Main"],[693,"Broadway & University"],[644,"Broadway & Warm Springs"],[845,"9th & River"],[848,"Main & 3rd"],[762,"University & Joyce"],[843,"11th & Bannock"],[631,"Parkcenter & Front"]]},{"id":"westboise","name":"West Boise & Garden City","where":"West of downtown: Cole Rd, Franklin, Overland, Maple Grove, I-84 Wye","cams":[[831,"Cole & McMullen"],[696,"I-184 at Cole Rd"],[641,"Franklin & Maple Grove"],[661,"Overland & Entertainment"],[26,"I-84 Wye (road weather cam)"],[688,"I-184 at Franklin St"],[662,"Overland & Maple Grove"],[634,"I-184 at Milwaukee/Franklin"],[827,"Cole & Northview"],[828,"Curtis & Northview"]]},{"id":"eastboise","name":"East & South Boise","where":"Broadway corridor south of downtown, Federal Way, Parkcenter","cams":[[649,"Broadway & Linden"],[648,"Broadway & Boise Ave"],[783,"Parkcenter & Beacon"],[740,"Federal Way & Protest"],[650,"Broadway & Myrtle"],[741,"Broadway at Federal Way ramp"],[647,"Broadway & Beacon"],[764,"Lincoln & Beacon"],[716,"Vista & Overland"],[847,"Front & 3rd"]]},{"id":"meridian","name":"Meridian","where":"Meridian: Main St, Fairview, Franklin, Locust Grove","cams":[[708,"Fairview & Main"],[701,"Franklin & Main"],[780,"Locust Grove & Pine"],[675,"I-84 at Locust Grove"],[702,"Franklin & Locust Grove"],[825,"Meridian Rd & Pine"],[685,"Fairview & Locust Grove"],[773,"Eagle Rd & Pine"],[656,"Eagle Rd & Fairview"],[786,"Meridian Rd & Corporate"]]},{"id":"eagle","name":"Eagle & Star","where":"Eagle Rd (SH-55) and State St (SH-44) corridors","cams":[[756,"SH-55 Eagle & Colchester"],[755,"SH-55 Eagle & Island Woods"],[703,"SH-44 State & Eagle Rd"],[745,"SH-44 State & Urban Gate"],[758,"SH-44 State & Edgewood Ln"],[746,"SH-44 State & Linder Rd"],[795,"Eagle Rd & State St (Eagle)"],[724,"Chinden & Meridian Rd"],[713,"Chinden & Linder"],[794,"Chinden & Long Lake"]]},{"id":"nampa","name":"Nampa & Caldwell","where":"I-84 through Nampa and Caldwell","cams":[[666,"I-84 at Franklin Blvd"],[665,"I-84 Nampa Blvd & Northside"],[1233,"I-84 at SH-55 Midland"],[1235,"I-84 at Laster Lane, Caldwell"],[296,"I-84 Caldwell (road weather cam)"],[667,"I-84 at 11th Ave N"],[150,"I-84 Northside Blvd (road weather cam)"],[1051,"I-84 at Garrity"],[669,"I-84 at Robinson Blvd"],[670,"I-84 at McDermott Rd"]]}];
+var AREAS=[{"id":"downtown","name":"Downtown & Central Boise","where":"Downtown core, Capitol Blvd, Main St, Broadway/University","cams":[[748,"Capitol & Main"],[694,"Capitol & University"],[738,"15th & Main"],[693,"Broadway & University"],[644,"Broadway & Warm Springs"],[845,"9th & River"],[848,"Main & 3rd"],[762,"University & Joyce"],[843,"11th & Bannock"],[631,"Parkcenter & Front"]]},{"id":"westboise","name":"West Boise & Garden City","where":"West of downtown: Cole Rd, Franklin, Overland, Maple Grove, I-84 Wye","cams":[[831,"Cole & McMullen"],[696,"I-184 at Cole Rd"],[641,"Franklin & Maple Grove"],[661,"Overland & Entertainment"],[26,"I-84 Wye (road weather cam)"],[688,"I-184 at Franklin St"],[662,"Overland & Maple Grove"],[634,"I-184 at Milwaukee/Franklin"],[827,"Cole & Northview"],[828,"Curtis & Northview"]]},{"id":"eastboise","name":"East & South Boise","where":"Broadway corridor south of downtown, Federal Way, Parkcenter","cams":[[649,"Broadway & Linden"],[648,"Broadway & Boise Ave"],[783,"Parkcenter & Beacon"],[740,"Federal Way & Protest"],[650,"Broadway & Myrtle"],[741,"Broadway at Federal Way ramp"],[647,"Broadway & Beacon"],[764,"Lincoln & Beacon"],[716,"Vista & Overland"],[847,"Front & 3rd"]]},{"id":"meridian","name":"Meridian","where":"Meridian: Main St, Fairview, Franklin, Locust Grove","cams":[[708,"Fairview & Main"],[701,"Franklin & Main"],[780,"Locust Grove & Pine"],[675,"I-84 at Locust Grove"],[702,"Franklin & Locust Grove"],[825,"Meridian Rd & Pine"],[685,"Fairview & Locust Grove"],[773,"Eagle Rd & Pine"],[656,"Eagle Rd & Fairview"],[786,"Meridian Rd & Corporate"]]},{"id":"eagle","name":"Eagle & Star","where":"Eagle Rd (SH-55) and State St (SH-44) corridors","cams":[[756,"SH-55 Eagle & Colchester"],[755,"SH-55 Eagle & Island Woods"],[703,"SH-44 State & Eagle Rd"],[745,"SH-44 State & Urban Gate"],[758,"SH-44 State & Edgewood Ln"],[746,"SH-44 State & Linder Rd"],[795,"Eagle Rd & State St (Eagle)"],[724,"Chinden & Meridian Rd"],[713,"Chinden & Linder"],[794,"Chinden & Long Lake"]]},{"id":"nampa","name":"Nampa & Caldwell","where":"I-84 through Nampa and Caldwell","cams":[[666,"I-84 at Franklin Blvd"],[668,"I-84 at Garrity Blvd"],[1233,"I-84 at SH-55 Midland"],[1235,"I-84 at Laster Lane, Caldwell"],[296,"I-84 Caldwell (road weather cam)"],[811,"Franklin & Black Cat"],[150,"I-84 Northside Blvd (road weather cam)"],[1051,"I-84 at Garrity"],[669,"I-84 at Robinson Blvd"],[671,"I-84 at Black Cat"]]}];
 document.getElementById("secs").textContent=REFRESH;
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -121,35 +135,77 @@ main.innerHTML=AREAS.map(function(a){
 
 // ---- road weather (weather.json, refreshed every ~15 min by a GitHub Action) ----
 var ZST={downtown:"696",eastboise:"696",westboise:"740",meridian:"743",eagle:"743",nampa:"577"};
-var STALE=45*60000,OKSURF=/dry|wet|moist|slush|snow|ice|icy|frost|chem/i;
+var STALE=60*60000,RSTALE=75*60000,OKSURF=/dry|wet|moist|slush|snow|ice|icy|frost|chem/i;
 function f(v){return v==null?"–":Math.round(v)+"°F"}
 function hasP(s){return s.precip&&!/^no\b|none/i.test(s.precip)}
 function icy(s){return (s.pave!=null&&s.pave<=32&&hasP(s))||/ice|icy|frost|snow|slush/i.test(s.surface||"")}
 function age(t){var m=Math.round((Date.now()-new Date(t))/60000);return m<1?"just now":m<60?m+" min ago":Math.floor(m/60)+" h "+(m%60)+" min ago"}
 function wx(){
   fetch("weather.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
-    var S=(d.stations||[]).filter(function(s){return s.air!=null||s.pave!=null});
+    var S=(d.stations||[]).filter(function(s){return s.air!=null||s.pave!=null});ITD=S;
     var n=S.length,p=S.filter(hasP),ic=S.filter(icy);
     var pv=S.map(function(s){return s.pave}).filter(function(v){return v!=null});
     var types={};p.forEach(function(s){types[s.precip]=(types[s.precip]||0)+1});
-    var top=Object.keys(types).sort(function(a,b){return types[b]-types[a]})[0];
+    var topT=Object.keys(types).sort(function(a,b){return types[b]-types[a]})[0];
     var parts=[];
-    parts.push(p.length?(top+" at "+p.length+" of "+n+" stations"):"No precipitation at "+n+" stations");
+    parts.push(p.length?(topT+" at "+p.length+" of "+n+" stations"):"No precipitation at "+n+" stations");
     if(pv.length)parts.push("pavement "+Math.round(Math.min.apply(0,pv))+"–"+Math.round(Math.max.apply(0,pv))+"°F");
     var risk=ic.length===0?"icing unlikely":ic.length*2>=n?"icing likely":"icing risk at "+ic.length+" of "+n;
     parts.push(risk);
-    var el=$("wxread");el.textContent=parts.join(", ");el.className="wxread"+(ic.length?" warn":"");
+    ITDLINE=parts.slice(1).join(", ");ITDRISK=ic.length;var el=$("wxread");el.textContent=parts.join(", ");el.className="wxread"+(ic.length?" warn":"");
     var old=Date.now()-new Date(d.fetched)>STALE;
     var ag=$("wxage");ag.className="wxage"+(old?" stale":"");
-    ag.textContent=(old?"STALE: ":"")+"ITD road weather stations, fetched "+age(d.fetched)+" ("+tm(new Date(d.fetched))+"). Updates about every 15 min.";
+    ag.textContent=(old?"STALE: ":"")+"ITD road weather stations, fetched "+age(d.fetched)+" ("+tm(new Date(d.fetched))+"). Refreshed every 15–30 min.";
     $("wxlist").innerHTML=S.map(function(s){
-      var so=s.time&&Date.now()-new Date(s.time)>STALE;
+      var so=s.time&&Date.now()-new Date(s.time)>RSTALE;
       return '<div class="st"><div><b>'+esc(s.name)+'</b><span>'+(s.time?(so?"STALE reading ":"read ")+new Date(s.time).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}):"")+'</span></div><div class="v">Air '+f(s.air)+' · Pave '+f(s.pave)+'<br><span'+(icy(s)?' class="ice"':'')+'>'+esc(s.precip||"–")+(s.surface&&OKSURF.test(s.surface)?", "+esc(s.surface):"")+(icy(s)?" · ice risk":"")+'</span></div></div>';
     }).join("");
-    AREAS.forEach(function(a){var s=S.filter(function(x){return x.id===ZST[a.id]})[0],z=$("zwx-"+a.id);if(z)z.textContent=s?(s.name.replace(/ \(.*\)/,"")+" station: air "+f(s.air)+", pave "+f(s.pave)+", "+(s.precip||"–")+(icy(s)?" · ice risk":"")):""});
-  }).catch(function(){$("wxread").textContent="Road weather unavailable";$("wxage").textContent="Check the Idaho 511 weather stations link below.";});
+    tags();top();
+  }).catch(function(){ITD=[];tags();top();$("wxread").textContent="Road weather unavailable";$("wxage").textContent="Check the Idaho 511 weather stations link below.";});
 }
-function reload(){wx();loadAll(main);$("stamp").textContent="Overview loaded "+tm(new Date())}
+
+// ---- live NWS (api.weather.gov, CORS-enabled, no key) ----
+var ITD=null,ITDLINE="",ITDRISK=0,NW={obs:{},alerts:null,fc:{}};
+var NST=[["KBOI","Boise airport"],["KMAN","Nampa airport"],["KEUL","Caldwell airport"]];
+var ZNWS={downtown:"KBOI",eastboise:"KBOI",westboise:"KBOI",meridian:"KBOI",eagle:"KBOI",nampa:"KMAN"};
+var GRID=[["Boise","BOI/133,86"],["Nampa","BOI/121,86"]];
+var WINTER=/winter|snow|ice|blizzard|freez|frost|wind chill|cold|special weather/i;
+function api(path){var c=new AbortController(),t=setTimeout(function(){c.abort()},15000);
+  return fetch("https://api.weather.gov/"+path,{headers:{Accept:"application/geo+json"},signal:c.signal}).then(function(r){clearTimeout(t);if(!r.ok)throw r.status;return r.json()})}
+function cF(c){return c==null?null:c*9/5+32}
+function card(d){return ["N","NE","E","SE","S","SW","W","NW"][Math.round(d/45)%8]}
+function hm(t){return new Date(t).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"})}
+function hr(t){return new Date(t).toLocaleTimeString([], {hour:"numeric"}).replace(" ","").replace(":00","").toLowerCase()}
+function dur(s){var m=/P(?:(\d+)D)?(?:T(?:(\d+)H)?)?/.exec(s)||[];return ((+m[1]||0)*24+(+m[2]||0))*3600000}
+function snow12(vals){var now=Date.now(),end=now+12*3600000,mm=0;(vals||[]).forEach(function(v){var p=v.validTime.split("/"),a=+new Date(p[0]),b=a+dur(p[1]);var o=Math.min(b,end)-Math.max(a,now);if(o>0&&b>a&&v.value)mm+=v.value*o/(b-a)});return mm/25.4}
+function nws(){
+  $("nwsnow").innerHTML='<div class="st"><span>Loading&hellip;</span></div>';
+  NST.forEach(function(s){api("stations/"+s[0]+"/observations/latest").then(function(d){NW.obs[s[0]]=d.properties;rNow();tags();top()}).catch(function(){NW.obs[s[0]]={fail:1};rNow()})});
+  api("alerts/active?zone=IDZ012,IDZ014,IDC001,IDC027").then(function(d){NW.alerts=(d.features||[]).map(function(f){return f.properties});rAlerts();top()}).catch(function(){NW.alerts=null;$("alerts").innerHTML='<div class="alert"><b>Alerts unavailable</b><span>Couldn\'t reach weather.gov. Check <a href="https://www.weather.gov/boi/" target="_blank" rel="noopener" style="color:var(--acc)">NWS Boise</a>.</span></div>'});
+  GRID.forEach(function(g){Promise.all([api("gridpoints/"+g[1]+"/forecast/hourly"),api("gridpoints/"+g[1]).catch(function(){return null})]).then(function(r){NW.fc[g[0]]={h:r[0].properties.periods,snow:r[1]?snow12(r[1].properties.snowfallAmount.values):null};rFc()}).catch(function(){NW.fc[g[0]]={fail:1};rFc()})});
+}
+function rNow(){$("nwsnow").innerHTML=NST.map(function(s){var o=NW.obs[s[0]];if(!o)return "";
+  if(o.fail)return '<div class="st"><div><b>'+s[1]+'</b></div><div class="v"><span>unavailable</span></div></div>';
+  var t=cF(o.temperature&&o.temperature.value),ws=o.windSpeed&&o.windSpeed.value,wg=o.windGust&&o.windGust.value,wd=o.windDirection&&o.windDirection.value;
+  var wind=ws==null?"wind –":(ws<2?"calm":(wd!=null?card(wd)+" ":"")+Math.round(ws/1.609)+(wg?"–"+Math.round(wg/1.609):"")+" mph");
+  var old=Date.now()-new Date(o.timestamp)>2*3600000;
+  return '<div class="st"><div><b>'+s[1]+'</b><span>'+(old?"OLD obs ":"obs ")+hm(o.timestamp)+'</span></div><div class="v">'+(t==null?"–":Math.round(t)+"°F")+' · '+wind+'<br><span>'+esc(o.textDescription||"–")+'</span></div></div>'}).join("")}
+function rAlerts(){var A=NW.alerts||[];$("alerts").innerHTML=A.map(function(a){var sev=/warning/i.test(a.event)||/severe|extreme/i.test(a.severity);
+  return '<div class="alert'+(sev?" sev":"")+'"><b>'+esc(a.event)+'</b>'+esc((a.areaDesc||"").replace(/; Oregon[^;]*/,""))+'<br><span>until '+(a.ends||a.expires?new Date(a.ends||a.expires).toLocaleString([], {weekday:"short",hour:"numeric",minute:"2-digit"}):"further notice")+' · <a href="https://alerts.weather.gov/search?area=ID" target="_blank" rel="noopener" style="color:var(--acc)">details</a></span></div>'}).join("")}
+function rFc(){$("nwsfc").innerHTML=GRID.map(function(g){var f=NW.fc[g[0]];if(!f)return "";if(f.fail)return '<div class="st"><b>'+g[0]+'</b><span>forecast unavailable</span></div>';
+  var hs=f.h.filter(function(p){return new Date(p.endTime)>Date.now()}).slice(0,12),mx=0;hs.forEach(function(p){mx=Math.max(mx,(p.probabilityOfPrecipitation||{}).value||0)});
+  var sn=f.snow==null?"":(f.snow<0.05?"no snow accumulation":"~"+(f.snow<1?f.snow.toFixed(1):Math.round(f.snow*10)/10)+" in snow");
+  return '<div style="font-size:14px;margin-top:4px"><b>'+g[0]+':</b> '+(sn?sn+", ":"")+'precip chance up to '+mx+'%</div><div class="chips">'+hs.filter(function(p,i){return i%2===0}).map(function(p){return '<div class="chip"><b>'+hr(p.startTime)+'</b>'+p.temperature+'° · '+(((p.probabilityOfPrecipitation||{}).value)||0)+'%<br>'+esc(p.shortForecast.replace(/Chance /,"").replace(/Slight /,"").slice(0,14))+'</div>'}).join("")+'</div>'}).join("")}
+function tags(){AREAS.forEach(function(a){var z=$("zwx-"+a.id);if(!z)return;var s=(ITD||[]).filter(function(x){return x.id===ZST[a.id]})[0],o=NW.obs[ZNWS[a.id]],bits=[];
+  if(s)bits.push(s.name.replace(/ \(.*\)/,"")+" pave "+f(s.pave)+(icy(s)?" · ice risk":""));
+  if(o&&!o.fail){var t=cF(o.temperature&&o.temperature.value);bits.push((ZNWS[a.id]==="KMAN"?"Nampa":"Boise")+" air "+(t==null?"–":Math.round(t)+"°F")+(o.textDescription?", "+o.textDescription:""))}
+  z.textContent=bits.join(" · ")})}
+function top(){var o=NW.obs.KBOI,parts=[];
+  if(o&&!o.fail){var t=cF(o.temperature&&o.temperature.value);parts.push((o.textDescription||"Boise")+(t==null?"":" "+Math.round(t)+"°F")+" at BOI")}
+  var A=(NW.alerts||[]).filter(function(a){return WINTER.test(a.event)});if(A.length)parts.push(A.map(function(a){return a.event}).join(", "));
+  if(ITDLINE)parts.push(ITDLINE);
+  var el=$("top");el.textContent=parts.length?parts.join(" · "):"Loading weather…";el.className="top"+((ITDRISK||A.length)?" warn":"")}
+function reload(){wx();nws();loadAll(main);$("stamp").textContent="Overview loaded "+tm(new Date())}
 $("reload").onclick=reload;
 // live view
 var timer=null,cur=null,lv=$("liveview");
