@@ -1,5 +1,5 @@
 {
-    "fetched":  "2026-12-14T08:30:03+00:00",
+    "fetched":  "2026-12-14T08:45:03+00:00",
     "source":  "Idaho 511 / ITD road weather stations",
     "stations":  [
                      {
@@ -9,34 +9,34 @@
                          "pave":  30.4,
                          "precip":  "Light Precipitation",
                          "surface":  "Snow",
-                         "time":  "2026-12-14T01:15:00-07:00"
+                         "time":  "2026-12-14T01:30:00-07:00"
                      },
                      {
                          "id":  "696",
                          "name":  "Broadway (I-84)",
                          "air":  31.1,
                          "pave":  31.3,
-                         "precip":  "Light Snow",
+                         "precip":  "Light Precipitation",
                          "surface":  "Short",
-                         "time":  "2026-12-14T01:15:00-07:00"
+                         "time":  "2026-12-14T01:30:00-07:00"
                      },
                      {
                          "id":  "743",
                          "name":  "Kuna-Meridian (I-84)",
-                         "air":  31.8,
+                         "air":  32,
                          "pave":  null,
-                         "precip":  "No Precipitation",
+                         "precip":  "Light Precipitation",
                          "surface":  null,
-                         "time":  "2026-12-14T01:15:00-07:00"
+                         "time":  "2026-12-14T01:30:00-07:00"
                      },
                      {
                          "id":  "577",
                          "name":  "Nampa Northside (I-84)",
-                         "air":  31.8,
+                         "air":  31.6,
                          "pave":  32.2,
                          "precip":  "Light Precipitation",
                          "surface":  "Wet",
-                         "time":  "2026-12-14T01:15:00-07:00"
+                         "time":  "2026-12-14T01:30:00-07:00"
                      },
                      {
                          "id":  "3073",
@@ -44,8 +44,8 @@
                          "air":  31.5,
                          "pave":  32,
                          "precip":  "Light Precipitation",
-                         "surface":  "Wet",
-                         "time":  "2026-12-14T01:15:00-07:00"
+                         "surface":  "Short",
+                         "time":  "2026-12-14T01:30:00-07:00"
                      }
                  ]
 }
