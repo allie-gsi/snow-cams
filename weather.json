@@ -1,15 +1,15 @@
 {
-    "fetched":  "2026-12-14T22:00:03+00:00",
+    "fetched":  "2026-12-14T22:15:03+00:00",
     "source":  "Idaho 511 / ITD road weather stations",
     "stations":  [
                      {
                          "id":  "740",
                          "name":  "Flying Wye (I-84)",
-                         "air":  36,
-                         "pave":  39.6,
+                         "air":  36.1,
+                         "pave":  39,
                          "precip":  "No Precipitation",
                          "surface":  "Dry",
-                         "time":  "2026-12-14T14:45:00-07:00"
+                         "time":  "2026-12-14T15:00:00-07:00"
                      },
                      {
                          "id":  "696",
@@ -27,25 +27,25 @@
                          "pave":  null,
                          "precip":  "No Precipitation",
                          "surface":  null,
-                         "time":  "2026-12-14T14:45:00-07:00"
+                         "time":  "2026-12-14T15:00:00-07:00"
                      },
                      {
                          "id":  "577",
                          "name":  "Nampa Northside (I-84)",
-                         "air":  36.1,
-                         "pave":  37.4,
+                         "air":  37.2,
+                         "pave":  38.1,
                          "precip":  "No Precipitation",
                          "surface":  "Dry",
-                         "time":  "2026-12-14T14:45:00-07:00"
+                         "time":  "2026-12-14T15:00:00-07:00"
                      },
                      {
                          "id":  "3073",
                          "name":  "Caldwell (I-84)",
                          "air":  34.9,
-                         "pave":  36.9,
+                         "pave":  37,
                          "precip":  "No Precipitation",
                          "surface":  "Dry",
-                         "time":  "2026-12-14T14:45:00-07:00"
+                         "time":  "2026-12-14T15:00:00-07:00"
                      }
                  ]
 }
