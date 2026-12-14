@@ -1,5 +1,5 @@
 {
-    "fetched":  "2026-12-14T19:15:03+00:00",
+    "fetched":  "2026-12-14T19:30:03+00:00",
     "source":  "Idaho 511 / ITD road weather stations",
     "stations":  [
                      {
@@ -9,7 +9,7 @@
                          "pave":  34.7,
                          "precip":  "No Precipitation",
                          "surface":  "Wet",
-                         "time":  "2026-12-14T12:00:00-07:00"
+                         "time":  "2026-12-14T12:15:00-07:00"
                      },
                      {
                          "id":  "696",
@@ -23,29 +23,29 @@
                      {
                          "id":  "743",
                          "name":  "Kuna-Meridian (I-84)",
-                         "air":  34.2,
+                         "air":  34.3,
                          "pave":  null,
                          "precip":  "No Precipitation",
                          "surface":  null,
-                         "time":  "2026-12-14T12:00:00-07:00"
+                         "time":  "2026-12-14T12:15:00-07:00"
                      },
                      {
                          "id":  "577",
                          "name":  "Nampa Northside (I-84)",
-                         "air":  32.9,
-                         "pave":  35.4,
+                         "air":  33.1,
+                         "pave":  36.1,
                          "precip":  "No Precipitation",
                          "surface":  "Dry",
-                         "time":  "2026-12-14T12:00:00-07:00"
+                         "time":  "2026-12-14T12:15:00-07:00"
                      },
                      {
                          "id":  "3073",
                          "name":  "Caldwell (I-84)",
-                         "air":  32.9,
-                         "pave":  35.6,
+                         "air":  33.4,
+                         "pave":  35.8,
                          "precip":  "No Precipitation",
                          "surface":  "Wet",
-                         "time":  "2026-12-14T12:00:00-07:00"
+                         "time":  "2026-12-14T12:15:00-07:00"
                      }
                  ]
 }
