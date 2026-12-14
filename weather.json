@@ -1,5 +1,5 @@
 {
-    "fetched":  "2026-12-14T05:30:03+00:00",
+    "fetched":  "2026-12-14T05:45:03+00:00",
     "source":  "Idaho 511 / ITD road weather stations",
     "stations":  [
                      {
@@ -9,7 +9,7 @@
                          "pave":  30.6,
                          "precip":  "Light Snow",
                          "surface":  "Slushy",
-                         "time":  "2026-12-13T22:15:00-07:00"
+                         "time":  "2026-12-13T22:30:00-07:00"
                      },
                      {
                          "id":  "696",
@@ -18,34 +18,34 @@
                          "pave":  31.1,
                          "precip":  "Light Snow",
                          "surface":  "Short",
-                         "time":  "2026-12-13T22:15:00-07:00"
+                         "time":  "2026-12-13T22:30:00-07:00"
                      },
                      {
                          "id":  "743",
                          "name":  "Kuna-Meridian (I-84)",
                          "air":  32,
                          "pave":  null,
-                         "precip":  "Light Snow",
+                         "precip":  "Light Precipitation",
                          "surface":  null,
-                         "time":  "2026-12-13T22:15:00-07:00"
+                         "time":  "2026-12-13T22:30:00-07:00"
                      },
                      {
                          "id":  "577",
                          "name":  "Nampa Northside (I-84)",
                          "air":  31.6,
-                         "pave":  32.2,
+                         "pave":  32,
                          "precip":  "Light Precipitation",
                          "surface":  "Wet",
-                         "time":  "2026-12-13T22:15:00-07:00"
+                         "time":  "2026-12-13T22:30:00-07:00"
                      },
                      {
                          "id":  "3073",
                          "name":  "Caldwell (I-84)",
-                         "air":  32.2,
+                         "air":  32,
                          "pave":  32.4,
                          "precip":  "Light Precipitation",
                          "surface":  "Wet",
-                         "time":  "2026-12-13T22:15:00-07:00"
+                         "time":  "2026-12-13T22:30:00-07:00"
                      }
                  ]
 }
