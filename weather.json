@@ -1,15 +1,15 @@
 {
-    "fetched":  "2026-12-14T15:45:03+00:00",
+    "fetched":  "2026-12-14T16:00:03+00:00",
     "source":  "Idaho 511 / ITD road weather stations",
     "stations":  [
                      {
                          "id":  "740",
                          "name":  "Flying Wye (I-84)",
                          "air":  31.3,
-                         "pave":  31.6,
+                         "pave":  31.8,
                          "precip":  "No Precipitation",
                          "surface":  "Wet",
-                         "time":  "2026-12-14T08:30:00-07:00"
+                         "time":  "2026-12-14T08:45:00-07:00"
                      },
                      {
                          "id":  "696",
@@ -18,7 +18,7 @@
                          "pave":  32.7,
                          "precip":  "No Precipitation",
                          "surface":  "Short",
-                         "time":  "2026-12-14T08:30:00-07:00"
+                         "time":  "2026-12-14T08:45:00-07:00"
                      },
                      {
                          "id":  "743",
@@ -27,16 +27,16 @@
                          "pave":  null,
                          "precip":  "No Precipitation",
                          "surface":  null,
-                         "time":  "2026-12-14T08:30:00-07:00"
+                         "time":  "2026-12-14T08:45:00-07:00"
                      },
                      {
                          "id":  "577",
                          "name":  "Nampa Northside (I-84)",
-                         "air":  31.8,
-                         "pave":  32.7,
+                         "air":  32,
+                         "pave":  33.1,
                          "precip":  "No Precipitation",
                          "surface":  "Wet",
-                         "time":  "2026-12-14T08:30:00-07:00"
+                         "time":  "2026-12-14T08:45:00-07:00"
                      },
                      {
                          "id":  "3073",
@@ -45,7 +45,7 @@
                          "pave":  32.5,
                          "precip":  "No Precipitation",
                          "surface":  "Wet",
-                         "time":  "2026-12-14T08:30:00-07:00"
+                         "time":  "2026-12-14T08:45:00-07:00"
                      }
                  ]
 }
