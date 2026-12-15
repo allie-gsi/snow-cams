@@ -1,5 +1,5 @@
 {
-    "fetched":  "2026-12-15T10:00:03+00:00",
+    "fetched":  "2026-12-15T10:15:03+00:00",
     "source":  "Idaho 511 / ITD road weather stations",
     "stations":  [
                      {
@@ -9,16 +9,16 @@
                          "pave":  32.7,
                          "precip":  "No Precipitation",
                          "surface":  "Wet",
-                         "time":  "2026-12-15T02:45:00-07:00"
+                         "time":  "2026-12-15T03:00:00-07:00"
                      },
                      {
                          "id":  "696",
                          "name":  "Broadway (I-84)",
-                         "air":  36.3,
-                         "pave":  36.9,
+                         "air":  38.7,
+                         "pave":  38.1,
                          "precip":  "No Precipitation",
                          "surface":  "Short",
-                         "time":  "2026-12-15T02:45:00-07:00"
+                         "time":  "2026-12-15T03:00:00-07:00"
                      },
                      {
                          "id":  "743",
@@ -27,7 +27,7 @@
                          "pave":  null,
                          "precip":  "No Precipitation",
                          "surface":  null,
-                         "time":  "2026-12-15T02:45:00-07:00"
+                         "time":  "2026-12-15T03:00:00-07:00"
                      },
                      {
                          "id":  "577",
@@ -36,16 +36,16 @@
                          "pave":  33.6,
                          "precip":  "No Precipitation",
                          "surface":  "Dry",
-                         "time":  "2026-12-15T02:45:00-07:00"
+                         "time":  "2026-12-15T03:00:00-07:00"
                      },
                      {
                          "id":  "3073",
                          "name":  "Caldwell (I-84)",
                          "air":  32,
-                         "pave":  33.4,
+                         "pave":  33.6,
                          "precip":  "No Precipitation",
                          "surface":  "Dry",
-                         "time":  "2026-12-15T02:45:00-07:00"
+                         "time":  "2026-12-15T03:00:00-07:00"
                      }
                  ]
 }
