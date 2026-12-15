@@ -1,24 +1,24 @@
 {
-    "fetched":  "2026-12-15T13:30:03+00:00",
+    "fetched":  "2026-12-15T13:45:03+00:00",
     "source":  "Idaho 511 / ITD road weather stations",
     "stations":  [
                      {
                          "id":  "740",
                          "name":  "Flying Wye (I-84)",
-                         "air":  41.4,
-                         "pave":  35.6,
+                         "air":  40.5,
+                         "pave":  36.1,
                          "precip":  "Light Precipitation",
                          "surface":  "Wet",
-                         "time":  "2026-12-15T06:15:00-07:00"
+                         "time":  "2026-12-15T06:30:00-07:00"
                      },
                      {
                          "id":  "696",
                          "name":  "Broadway (I-84)",
-                         "air":  41.9,
-                         "pave":  41.2,
-                         "precip":  "No Precipitation",
+                         "air":  42.1,
+                         "pave":  40.8,
+                         "precip":  "Light Precipitation",
                          "surface":  "Short",
-                         "time":  "2026-12-15T06:15:00-07:00"
+                         "time":  "2026-12-15T06:30:00-07:00"
                      },
                      {
                          "id":  "743",
@@ -27,25 +27,25 @@
                          "pave":  null,
                          "precip":  "Light Precipitation",
                          "surface":  null,
-                         "time":  "2026-12-15T06:15:00-07:00"
+                         "time":  "2026-12-15T06:30:00-07:00"
                      },
                      {
                          "id":  "577",
                          "name":  "Nampa Northside (I-84)",
-                         "air":  32,
-                         "pave":  33.3,
+                         "air":  32.5,
+                         "pave":  34.2,
                          "precip":  "Light Precipitation",
                          "surface":  "Wet",
-                         "time":  "2026-12-15T06:15:00-07:00"
+                         "time":  "2026-12-15T06:30:00-07:00"
                      },
                      {
                          "id":  "3073",
                          "name":  "Caldwell (I-84)",
-                         "air":  32.5,
+                         "air":  32,
                          "pave":  33.3,
                          "precip":  "Light Precipitation",
                          "surface":  "Dry",
-                         "time":  "2026-12-15T06:15:00-07:00"
+                         "time":  "2026-12-15T06:30:00-07:00"
                      }
                  ]
 }
