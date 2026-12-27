@@ -1,24 +1,24 @@
 {
-    "fetched":  "2026-12-27T14:45:03+00:00",
+    "fetched":  "2026-12-27T15:00:03+00:00",
     "source":  "Idaho 511 / ITD road weather stations",
     "stations":  [
                      {
                          "id":  "740",
                          "name":  "Flying Wye (I-84)",
-                         "air":  31.1,
-                         "pave":  30.2,
+                         "air":  31.3,
+                         "pave":  29.5,
                          "precip":  "No Precipitation",
                          "surface":  "Wet",
-                         "time":  "2026-12-27T07:30:00-07:00"
+                         "time":  "2026-12-27T07:45:00-07:00"
                      },
                      {
                          "id":  "696",
                          "name":  "Broadway (I-84)",
-                         "air":  33.3,
-                         "pave":  31.3,
+                         "air":  32.9,
+                         "pave":  31.5,
                          "precip":  "No Precipitation",
                          "surface":  "Short",
-                         "time":  "2026-12-27T07:30:00-07:00"
+                         "time":  "2026-12-27T07:45:00-07:00"
                      },
                      {
                          "id":  "743",
@@ -27,16 +27,16 @@
                          "pave":  null,
                          "precip":  "No Precipitation",
                          "surface":  null,
-                         "time":  "2026-12-27T07:30:00-07:00"
+                         "time":  "2026-12-27T07:45:00-07:00"
                      },
                      {
                          "id":  "577",
                          "name":  "Nampa Northside (I-84)",
-                         "air":  29.3,
-                         "pave":  28.6,
+                         "air":  30.4,
+                         "pave":  29.7,
                          "precip":  "No Precipitation",
                          "surface":  "Wet",
-                         "time":  "2026-12-27T07:30:00-07:00"
+                         "time":  "2026-12-27T07:45:00-07:00"
                      },
                      {
                          "id":  "3073",
@@ -45,7 +45,7 @@
                          "pave":  29.8,
                          "precip":  "No Precipitation",
                          "surface":  "Wet",
-                         "time":  "2026-12-27T07:30:00-07:00"
+                         "time":  "2026-12-27T07:45:00-07:00"
                      }
                  ]
 }
