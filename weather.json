@@ -1,24 +1,24 @@
 {
-    "fetched":  "2027-01-02T09:15:03+00:00",
+    "fetched":  "2027-01-02T09:30:03+00:00",
     "source":  "Idaho 511 / ITD road weather stations",
     "stations":  [
                      {
                          "id":  "740",
                          "name":  "Flying Wye (I-84)",
-                         "air":  32.2,
-                         "pave":  31.1,
+                         "air":  32,
+                         "pave":  30.9,
                          "precip":  "Light Snow",
-                         "surface":  "Slushy",
-                         "time":  "2027-01-02T02:00:00-07:00"
+                         "surface":  "Snow",
+                         "time":  "2027-01-02T02:15:00-07:00"
                      },
                      {
                          "id":  "696",
                          "name":  "Broadway (I-84)",
-                         "air":  32.4,
-                         "pave":  31.6,
+                         "air":  32.2,
+                         "pave":  31.3,
                          "precip":  "Light Snow",
                          "surface":  "Short",
-                         "time":  "2027-01-02T02:00:00-07:00"
+                         "time":  "2027-01-02T02:15:00-07:00"
                      },
                      {
                          "id":  "743",
@@ -27,16 +27,16 @@
                          "pave":  null,
                          "precip":  "Light Snow",
                          "surface":  null,
-                         "time":  "2027-01-02T02:00:00-07:00"
+                         "time":  "2027-01-02T02:15:00-07:00"
                      },
                      {
                          "id":  "577",
                          "name":  "Nampa Northside (I-84)",
-                         "air":  32.4,
+                         "air":  32.2,
                          "pave":  31.5,
                          "precip":  "Light Snow",
                          "surface":  "Slushy",
-                         "time":  "2027-01-02T02:00:00-07:00"
+                         "time":  "2027-01-02T02:15:00-07:00"
                      },
                      {
                          "id":  "3073",
@@ -44,8 +44,8 @@
                          "air":  32.4,
                          "pave":  31.6,
                          "precip":  "Light Snow",
-                         "surface":  "Slushy",
-                         "time":  "2027-01-02T02:00:00-07:00"
+                         "surface":  "Wet",
+                         "time":  "2027-01-02T02:15:00-07:00"
                      }
                  ]
 }
